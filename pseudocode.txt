@@ -1,0 +1,135 @@
+=====================================================================
+PSEUDOCODE: FARMER CROP AND SALE ADVISOR
+PROG101 Assignment 1: Designing Logical Solutions for Sierra Leone
+Community Challenges
+=====================================================================
+
+NOTES
+- Rainfall is coded as: 1 = Low, 2 = Moderate, 3 = High
+- Storage is entered as "YES" or "NO"
+- Prices are in Leones (SLE) per 50 kg bag
+
+
+---------------------------------------------------------------------
+1. MAIN PROGRAM
+---------------------------------------------------------------------
+
+ALGORITHM FarmerCropAndSaleAdvisor
+    SET again = "YES"
+    DISPLAY "Welcome to the Farmer Crop and Sale Advisor"
+
+    WHILE again = "YES" DO
+        CALL getValidInputs() RETURNING month, rainfall,
+            price, avgPrice, storage
+        season = determineSeason(month)
+        crop = recommendCrop(season, rainfall)
+        advice = adviseSale(price, avgPrice, storage)
+        CALL displayAdvice(season, crop, advice)
+
+        DISPLAY "Check another crop? (YES/NO)"
+        INPUT again
+    END WHILE
+
+    DISPLAY "Thank you. Good luck with your farm!"
+END ALGORITHM
+
+
+---------------------------------------------------------------------
+2. MODULE: getValidInputs   (repetition and validation)
+---------------------------------------------------------------------
+
+FUNCTION getValidInputs()
+    REPEAT
+        INPUT month, rainfall, price, avgPrice, storage
+        SET valid = TRUE
+
+        IF month < 1 OR month > 12 THEN SET valid = FALSE
+        IF rainfall < 1 OR rainfall > 3 THEN SET valid = FALSE
+        IF price <= 0 OR avgPrice <= 0 THEN SET valid = FALSE
+
+        IF valid = FALSE THEN
+            DISPLAY "Invalid input. Please try again."
+        END IF
+    UNTIL valid = TRUE
+
+    RETURN month, rainfall, price, avgPrice, storage
+END FUNCTION
+
+
+---------------------------------------------------------------------
+3. MODULE: determineSeason
+---------------------------------------------------------------------
+
+FUNCTION determineSeason(month)
+    IF month >= 5 AND month <= 10 THEN
+        RETURN "Rainy"
+    ELSE
+        RETURN "Dry"
+    END IF
+END FUNCTION
+
+
+---------------------------------------------------------------------
+4. MODULE: recommendCrop   (decision structure)
+---------------------------------------------------------------------
+
+FUNCTION recommendCrop(season, rainfall)
+    IF rainfall = 1 THEN
+        RETURN "Cassava"
+    ELSE IF season = "Dry" THEN
+        RETURN "Vegetables (okra, pepper)"
+    ELSE IF rainfall = 3 THEN
+        RETURN "Lowland rice"
+    ELSE
+        RETURN "Upland rice or groundnut"
+    END IF
+END FUNCTION
+
+
+---------------------------------------------------------------------
+5. MODULE: adviseSale   (decision structure)
+---------------------------------------------------------------------
+
+FUNCTION adviseSale(price, avgPrice, storage)
+    SET target = avgPrice * 1.10
+
+    IF price >= target THEN
+        RETURN "SELL NOW: price is above the usual level"
+    ELSE IF storage = "YES" THEN
+        RETURN "STORE and check the price again in two weeks"
+    ELSE
+        RETURN "SELL PART: sell only what you need for cash"
+    END IF
+END FUNCTION
+
+
+---------------------------------------------------------------------
+6. MODULE: displayAdvice
+---------------------------------------------------------------------
+
+PROCEDURE displayAdvice(season, crop, advice)
+    DISPLAY "Season: " + season
+    DISPLAY "Recommended crop: " + crop
+    DISPLAY "Sale advice: " + advice
+END PROCEDURE
+
+
+---------------------------------------------------------------------
+7. SAMPLE RUN
+---------------------------------------------------------------------
+
+Input:  month = 8, rainfall = 3, price = 9000,
+        avgPrice = 7500, storage = "NO"
+
+Steps:  season = "Rainy"
+        crop = "Lowland rice"
+        target = 7500 * 1.10 = 8250
+        price 9000 >= 8250, so advice = "SELL NOW"
+
+Output: Season: Rainy
+        Recommended crop: Lowland rice
+        Sale advice: SELL NOW: price is above the usual level
+
+=====================================================================
+END OF PSEUDOCODE
+=====================================================================
