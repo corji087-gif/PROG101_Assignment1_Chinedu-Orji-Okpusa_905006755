@@ -1,4 +1,4 @@
-# PROG101_Assignment1_CHINEDU ORJI OKPUSA_905006755
+# PROG101_Assignment1_CHINEDU ORJI OKPUSA_905006755 DIT1102
 
 **Farmer Crop and Sale Advisor**
 A logical design to help smallholder farmers in Sierra Leone decide what to plant and when to sell.
