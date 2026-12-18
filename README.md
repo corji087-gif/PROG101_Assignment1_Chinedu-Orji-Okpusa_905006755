@@ -1,4 +1,4 @@
-# PROG101_Assignment1_StudentName_StudentID
+# PROG101_Assignment1_CHINEDU ORJI OKPUSA_905006755
 
 **Farmer Crop and Sale Advisor**
 A logical design to help smallholder farmers in Sierra Leone decide what to plant and when to sell.
@@ -14,9 +14,9 @@ A logical design to help smallholder farmers in Sierra Leone decide what to plan
 
 | | |
 |---|---|
-| **Name** | Your Name |
-| **Student ID** | Your ID |
-| **Programme** | Your Programme |
+| **Name** | Chinedu orji okpusa |
+| **Student ID** | 905006755 |
+| **Programme** | PROG_ASSIGNMENT1_FARMING |
 
 ---
 
